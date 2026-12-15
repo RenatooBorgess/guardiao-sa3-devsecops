@@ -1,0 +1,11 @@
+flowchart LR
+  U[Operador Dev / SRE / Admin] -->|RPC + JWT metadata| C[Cliente gRPC]
+  C -->|TLS| I[ServerInterceptor SA3]
+  I --> J[Validação JWT]
+  J --> R[Autorização RBAC]
+  R -->|permitido| S[CloudOperations Service]
+  R -->|negado| X[Status PERMISSION_DENIED]
+  J -->|inválido| Y[Status UNAUTHENTICATED]
+  I --> A[(AuditLogger JSONL<br/>hash encadeado)]
+  S --> A
+  S --> O[Resposta RPC]
