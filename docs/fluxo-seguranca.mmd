@@ -1,0 +1,12 @@
+flowchart TD
+  A[Requisição gRPC] --> B{JWT Bearer presente?}
+  B -- Não --> U[UNAUTHENTICATED]
+  B -- Sim --> C[Validar assinatura e expiração]
+  C --> D{JWT válido?}
+  D -- Não --> U
+  D -- Sim --> E[Identificar usuário e papel]
+  E --> F{RBAC permite método?}
+  F -- Não --> P[PERMISSION_DENIED]
+  F -- Sim --> G[Executar operação simulada]
+  G --> H[Registrar evento e hash SHA-256]
+  H --> I[Responder RPC]
