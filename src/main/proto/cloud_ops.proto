@@ -1,0 +1,21 @@
+syntax = "proto3";
+package sa3.cloudops;
+option java_multiple_files = true;
+option java_package = "br.com.fatesg.sa3.proto";
+option java_outer_classname = "CloudOpsProtocol";
+
+service CloudOperations {
+  rpc Deploy (OperationRequest) returns (OperationResponse);
+  rpc Restart (OperationRequest) returns (OperationResponse);
+  rpc ReadLogs (OperationRequest) returns (OperationResponse);
+}
+message OperationRequest {
+  string target_node = 1;
+  string environment = 2;
+  string description = 3;
+}
+message OperationResponse {
+  bool accepted = 1;
+  string message = 2;
+  string operation_id = 3;
+}
