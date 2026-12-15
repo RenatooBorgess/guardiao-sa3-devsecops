@@ -1,0 +1,23 @@
+services:
+  sa3-server:
+    build: .
+    container_name: sa3-devsecops-server
+    ports:
+      - "8443:8443"
+    environment:
+      GRPC_PORT: "8443"
+      JWT_SECRET: "${JWT_SECRET:-dev-only-change-this-secret-at-least-32-bytes}"
+      TLS_CERT: "/app/certs/server.crt"
+      TLS_KEY: "/app/certs/server.key"
+      AUDIT_FILE: "/app/data/audit.jsonl"
+    volumes:
+      - audit-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /app/certs/server.crt"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  audit-data:
